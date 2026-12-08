@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import Filter from './components/Filter'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
+import Notification from './components/Notification'
 import personService from './services/persons'
 
 const App = () => {
@@ -9,6 +10,16 @@ const App = () => {
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
+  const [notification, setNotification] = useState(null)
+  const [notificationType, setNotificationType] = useState('success')
+
+  const showNotification = (message, type) => {
+    setNotification(message)
+    setNotificationType(type)
+    setTimeout(() => {
+      setNotification(null)
+    }, 5000)
+  }
 
   useEffect(() => {
     personService
@@ -24,7 +35,7 @@ const App = () => {
 
   const handleServerError = (error, person) => {
     if (error.response && error.response.status === 404) {
-      alert(`Information of ${person.name} has already been removed from server`)
+      showNotification(`Information of ${person.name} has already been removed from server`, 'error')
       setPersons(persons.filter(p => p.id !== person.id))
     } else {
       console.error(error)
@@ -44,6 +55,7 @@ const App = () => {
       .update(person.id, changedPerson)
       .then(returnedPerson => {
         setPersons(persons.map(p => p.id !== person.id ? p : returnedPerson))
+        showNotification(`Updated number of ${returnedPerson.name}`, 'success')
         setNewName('')
         setNewNumber('')
       })
@@ -84,6 +96,7 @@ const App = () => {
       .create(newPerson)
       .then(returnedPerson => {
         setPersons(persons.concat(returnedPerson))
+        showNotification(`Added ${returnedPerson.name}`, 'success')
         setNewName('')
         setNewNumber('')
       })
@@ -104,6 +117,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={notification} type={notificationType} />
       <Filter value={filter} onChange={handleFilterChange} />
       <h2>Add a new</h2>
       <PersonForm

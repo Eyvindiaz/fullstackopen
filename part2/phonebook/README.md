@@ -1,6 +1,6 @@
 # Agenda telefónica
 
-Ejercicios 2.6 a 2.11. Es una aplicación hecha con React y Vite que permite agregar personas con su número, avisa si el nombre ya existe y filtra la lista por nombre. Los datos iniciales salen de `db.json`, que se sirve con `json-server`. Está dividida en los componentes `Filter`, `PersonForm` y `Persons`, que están en `src/components`.
+Ejercicios 2.6 a 2.15. Es una aplicación hecha con React y Vite que permite agregar personas, cambiar su número, borrarlas y filtrar la lista por nombre. Los datos se guardan en `db.json`, que se sirve con `json-server`. Está dividida en los componentes `Filter`, `PersonForm` y `Persons`, que están en `src/components`. Las peticiones al servidor están en `src/services/persons.js`.
 
 Para arrancarla, ejecuta `npm install` y abre dos terminales:
 

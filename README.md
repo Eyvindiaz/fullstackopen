@@ -6,6 +6,6 @@ Está organizado por partes:
 
 - `part0`: los diagramas de los ejercicios 0.4 a 0.6.
 - `part1`: tres aplicaciones (`courseinfo`, `unicafe` y `anecdotes`).
-- `part2`: las aplicaciones `courseinfo` (ejercicios 2.1 a 2.5) y `phonebook` (ejercicios 2.6 a 2.11).
+- `part2`: las aplicaciones `courseinfo` (ejercicios 2.1 a 2.5) y `phonebook` (ejercicios 2.6 a 2.15).
 
 Para arrancar una aplicación, entra a su carpeta y ejecuta `npm install` y después `npm run dev`.

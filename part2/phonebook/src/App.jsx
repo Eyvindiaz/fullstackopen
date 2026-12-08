@@ -37,6 +37,8 @@ const App = () => {
     if (error.response && error.response.status === 404) {
       showNotification(`Information of ${person.name} has already been removed from server`, 'error')
       setPersons(persons.filter(p => p.id !== person.id))
+    } else if (error.response && error.response.data && error.response.data.error) {
+      showNotification(error.response.data.error, 'error')
     } else {
       console.error(error)
     }
@@ -99,6 +101,9 @@ const App = () => {
         showNotification(`Added ${returnedPerson.name}`, 'success')
         setNewName('')
         setNewNumber('')
+      })
+      .catch(error => {
+        showNotification(error.response.data.error, 'error')
       })
   }
 
